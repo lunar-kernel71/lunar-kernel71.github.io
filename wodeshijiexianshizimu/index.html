@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的世界显示字幕指令彩色_彩色字幕指令写法_字幕命令方块教程</title>
+<meta name="description" content="我的世界显示字幕指令彩色教程站，详解 title、tellraw、titleraw 等指令的彩色字幕写法，提供颜色代码表、命令方块示例与服务器广播实用方案。">
+<meta name="keywords" content="我的世界显示字幕指令彩色,彩色字幕指令,title指令,tellraw指令,命令方块">
+<meta name="author" content="字幕指令研究所">
+<link rel="canonical" href="https://example.com/minecraft-color-subtitle/">
+<meta property="og:title" content="我的世界显示字幕指令彩色_彩色字幕指令写法_字幕命令方块教程">
+<meta property="og:description" content="系统梳理我的世界显示字幕指令彩色写法，覆盖 title、tellraw、titleraw 与颜色代码实战。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "字幕指令研究所",
+  "url": "https://example.com/minecraft-color-subtitle/",
+  "description": "我的世界显示字幕指令彩色玩法与教程集合。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "字幕指令研究所"
+  }
+}
+</script>
+<style>
+  :root{
+    --brand:#2f5bea;
+    --brand-deep:#1d3ba8;
+    --accent:#12b48a;
+    --accent-soft:#e3f8f2;
+    --ink:#15223b;
+    --ink-soft:#4a5a78;
+    --line:#dde4f2;
+    --bg:#f6f8fd;
+    --card:#ffffff;
+    --warn:#e0643a;
+    --radius:14px;
+    --shadow:0 8px 24px rgba(21,34,59,.08);
+    --maxw:1160px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-deep);text-decoration:none;}
+  a:hover,a:focus-visible{color:var(--brand);text-decoration:underline;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px;}
+  h1,h2,h3{line-height:1.35;color:var(--ink);}
+  h1{font-size:clamp(1.65rem,3.4vw,2.6rem);margin:0 0 .5em;}
+  h2{font-size:clamp(1.35rem,2.4vw,1.9rem);margin:0 0 .6em;}
+  h3{font-size:clamp(1.05rem,1.6vw,1.25rem);margin:0 0 .5em;}
+  p{margin:0 0 1em;}
+
+  /* header */
+  .site-header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{display:flex;align-items:center;gap:16px;min-height:64px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;color:var(--ink);letter-spacing:.5px;}
+  .logo-mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,var(--brand),var(--accent));
+    display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;flex:0 0 auto;
+  }
+  .main-nav{margin-left:auto;}
+  .main-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;}
+  .main-nav a{
+    display:block;padding:8px 12px;border-radius:9px;
+    color:var(--ink-soft);font-size:.94rem;font-weight:600;
+  }
+  .main-nav a:hover,.main-nav a:focus-visible{background:var(--accent-soft);color:var(--brand-deep);text-decoration:none;}
+  .nav-toggle{
+    display:none;margin-left:auto;background:#fff;border:1px solid var(--line);
+    border-radius:9px;padding:8px 12px;font-size:1rem;color:var(--ink);cursor:pointer;
+  }
+  .nav-toggle:hover{background:var(--accent-soft);}
+
+  /* hero */
+  .hero{
+    background:linear-gradient(160deg,#eef2ff 0%,#f6f8fd 45%,#e6faf4 100%);
+    padding:56px 0 48px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;}
+  .hero .eyebrow{
+    display:inline-block;background:var(--accent-soft);color:#0b7a5e;
+    font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:14px;letter-spacing:.5px;
+  }
+  .hero p.lead{font-size:1.06rem;color:var(--ink-soft);max-width:46em;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;}
+  .btn{
+    display:inline-block;padding:11px 22px;border-radius:11px;font-weight:700;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,91,234,.28);}
+  .btn-primary:hover,.btn-primary:focus-visible{background:var(--brand-deep);color:#fff;text-decoration:none;transform:translateY(-2px);}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--brand-deep);}
+  .btn-ghost:hover,.btn-ghost:focus-visible{background:var(--accent-soft);text-decoration:none;transform:translateY(-2px);}
+  .hero-card{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    overflow:hidden;border:1px solid var(--line);
+  }
+  .hero-card img{width:100%;aspect-ratio:16/10;object-fit:cover;}
+
+  /* sections */
+  section{padding:56px 0;}
+  section:nth-of-type(even){background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .section-head{max-width:52em;margin-bottom:28px;}
+  .section-head p{color:var(--ink-soft);}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:0 2px 8px rgba(21,34,59,.04);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9d6f5;}
+  .card h3{margin-top:0;}
+  .card p{color:var(--ink-soft);margin-bottom:.6em;font-size:.95rem;}
+  .card .tag{
+    display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand-deep);
+    background:#eef2ff;border-radius:999px;padding:3px 10px;margin-bottom:10px;
+  }
+  .card .tag.green{color:#0b7a5e;background:var(--accent-soft);}
+
+  /* color table */
+  .color-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;}
+  table.color-table{width:100%;border-collapse:collapse;min-width:560px;font-size:.94rem;}
+  table.color-table caption{caption-side:top;text-align:left;padding:14px 16px;font-weight:700;color:var(--ink-soft);font-size:.88rem;}
+  table.color-table th,table.color-table td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--line);}
+  table.color-table th{background:#f2f5fd;color:var(--ink);font-size:.86rem;letter-spacing:.4px;}
+  table.color-table tr:last-child td{border-bottom:none;}
+  table.color-table tr:hover td{background:#fafbff;}
+  .swatch{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:8px;border:1px solid rgba(0,0,0,.12);}
+  code{
+    background:#eef2ff;color:var(--brand-deep);border-radius:6px;padding:2px 7px;
+    font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;font-size:.88em;
+    word-break:break-all;
+  }
+  pre{
+    background:#15223b;color:#d8e2ff;border-radius:var(--radius);padding:18px 20px;
+    overflow-x:auto;font-size:.86rem;line-height:1.7;margin:0 0 1em;
+    font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  pre code{background:none;color:inherit;padding:0;font-size:1em;}
+
+  /* filter / search */
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px;}
+  .toolbar input[type="search"]{
+    flex:1 1 240px;padding:11px 14px;border:1px solid var(--line);border-radius:11px;
+    font-size:.95rem;color:var(--ink);background:#fff;
+  }
+  .toolbar input[type="search"]:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(47,91,234,.15);}
+  .chip{
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;
+    font-size:.88rem;font-weight:600;color:var(--ink-soft);cursor:pointer;transition:all .16s ease;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .filter-empty{
+    display:none;padding:26px;text-align:center;color:var(--ink-soft);
+    background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+  }
+  .is-hidden{display:none !important;}
+
+  /* highlight list */
+  .check-list{list-style:none;padding:0;margin:0 0 1em;}
+  .check-list li{position:relative;padding-left:26px;margin-bottom:.55em;color:var(--ink-soft);font-size:.95rem;}
+  .check-list li::before{
+    content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:800;
+  }
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px;}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;}
+  .stat strong{display:block;font-size:1.6rem;color:var(--brand);line-height:1.2;}
+  .stat span{font-size:.86rem;color:var(--ink-soft);}
+
+  /* faq */
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:16px 48px 16px 18px;font-size:1rem;font-weight:700;color:var(--ink);
+    position:relative;font-family:inherit;line-height:1.6;
+  }
+  .faq-q::after{
+    content:"＋";position:absolute;right:18px;top:50%;transform:translateY(-50%);
+    color:var(--brand);font-weight:800;font-size:1.1rem;transition:transform .2s ease;
+  }
+  .faq-item.open .faq-q::after{content:"－";}
+  .faq-q:hover{background:#f6f8fd;}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{padding:0 18px 16px;margin:0;color:var(--ink-soft);font-size:.94rem;}
+
+  /* interaction panel */
+  .interact-bar{
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 22px;margin-top:26px;
+  }
+  .act-btn{
+    display:inline-flex;align-items:center;gap:7px;
+    background:#f6f8fd;border:1px solid var(--line);border-radius:999px;
+    padding:9px 18px;font-size:.9rem;font-weight:700;color:var(--ink-soft);
+    cursor:pointer;font-family:inherit;transition:all .18s ease;
+  }
+  .act-btn:hover{border-color:var(--brand);color:var(--brand-deep);background:#eef2ff;}
+  .act-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .act-btn.active-like{background:#ffe9e2;border-color:#ffb79c;color:#b8421c;}
+
+  /* toast + modal */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:#15223b;color:#fff;padding:12px 22px;border-radius:11px;
+    font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:all .25s ease;z-index:200;
+    box-shadow:0 10px 26px rgba(21,34,59,.3);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(21,34,59,.55);display:none;
+    align-items:center;justify-content:center;padding:20px;z-index:300;
+  }
+  .modal-mask.show{display:flex;}
+  .modal{
+    background:#fff;border-radius:16px;max-width:520px;width:100%;padding:26px;
+    box-shadow:0 20px 50px rgba(21,34,59,.3);position:relative;max-height:88vh;overflow-y:auto;
+  }
+  .modal h3{margin-top:0;}
+  .modal p{color:var(--ink-soft);font-size:.94rem;}
+  .modal-close{
+    position:absolute;top:12px;right:14px;background:none;border:none;font-size:1.3rem;
+    color:var(--ink-soft);cursor:pointer;line-height:1;padding:6px;
+  }
+  .modal-close:hover{color:var(--warn);}
+  .modal textarea{
+    width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;font-family:inherit;font-size:.92rem;resize:vertical;color:var(--ink);
+  }
+  .modal textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(47,91,234,.15);}
+
+  /* back to top */
+  .to-top{
+    position:fixed;right:20px;bottom:22px;width:46px;height:46px;border-radius:50%;
+    background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;font-weight:800;
+    box-shadow:0 8px 20px rgba(47,91,234,.36);opacity:0;pointer-events:none;transition:all .25s ease;z-index:150;
+  }
+  .to-top.show{opacity:1;pointer-events:auto;}
+  .to-top:hover{background:var(--brand-deep);transform:translateY(-3px);}
+
+  /* footer */
+  .site-footer{background:#0f1a30;color:#b8c4dd;padding:46px 0 26px;margin-top:0;font-size:.92rem;}
+  .site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7em;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:28px;}
+  .site-footer a{color:#cfd9ee;}
+  .site-footer a:hover,.site-footer a:focus-visible{color:#fff;}
+  .footer-links{list-style:none;padding:0;margin:0;}
+  .footer-links li{margin-bottom:.45em;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-size:.84rem;color:#8d9bb8;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;}
+
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;}
+    .grid-3{grid-template-columns:repeat(2,1fr);}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:block;}
+    .main-nav{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:10px 20px 18px;
+    }
+    .main-nav.open{display:block;}
+    .main-nav ul{flex-direction:column;gap:2px;}
+    .main-nav a{padding:11px 10px;font-size:1rem;}
+    .header-inner{position:relative;flex-wrap:wrap;}
+    section{padding:40px 0;}
+    .hero{padding:38px 0 34px;}
+    .grid-2,.grid-3{grid-template-columns:1fr;}
+    .interact-bar{padding:14px 16px;}
+    .stat strong{font-size:1.35rem;}
+    .footer-grid{grid-template-columns:1fr;gap:22px;}
+  }
+  @media (max-width:420px){
+    .stats{grid-template-columns:1fr;}
+    .btn{width:100%;text-align:center;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo"><span class="logo-mark">字幕</span>我的世界显示字幕指令彩色</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">指令入门</a></li>
+        <li><a href="#palette">颜色代码</a></li>
+        <li><a href="#methods">写法对比</a></li>
+        <li><a href="#library">实战案例</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">指令研究 · 彩色字幕专题</span>
+        <h1>我的世界显示字幕指令彩色写法全解</h1>
+        <p class="lead">想要在《我的世界》里让屏幕中央跳出五彩缤纷的大字？本页把 title、titleraw、tellraw 与命令方块组合讲清楚，从颜色代码到多行渐变字幕，逐条对照给出可直接复制使用的示例，帮助服务器管理者和地图作者快速搭建醒目的彩色字幕系统。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#methods">查看指令写法</a>
+          <a class="btn btn-ghost" href="#palette">颜色表速查</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=70" alt="我的世界风格方块场景与彩色字幕演示示意图" loading="lazy" width="900" height="563">
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section id="intro">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>先理解字幕指令的运行逻辑</h2>
+        <p>我的世界显示字幕指令彩色并不是某一个单独的指令，而是「显示位置 + 文本内容 + 颜色格式」三者叠加的结果。把这三层拆开理解，任何一条彩色字幕都能被快速拼装出来。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">显示层</span>
+          <h3>title 与 titleraw</h3>
+          <p>title 负责屏幕正中的大标题，subtitle 负责下方副标题，actionbar 负责物品栏上方的提示条。基岩版使用 titleraw 支持 JSON 文本组件，Java 版则用 title 配合 JSON。</p>
+        </div>
+        <div class="card">
+          <span class="tag">文本层</span>
+          <h3>tellraw 与文本组件</h3>
+          <p>tellraw 用于聊天栏输出彩色文字，支持 JSON 对象数组，每个片段可单独指定颜色、加粗、斜体与悬停事件，是构建复合彩色字幕的核心工具。</p>
+        </div>
+        <div class="card">
+          <span class="tag green">执行层</span>
+          <h3>命令方块与函数</h3>
+          <p>重复型命令方块可以定时反复显示字幕，连锁方块负责接续播放，函数文件适合批量管理。合理搭配即可实现滚动公告、倒计时与关卡提示。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Palette -->
+  <section id="palette">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>彩色字幕颜色代码对照表</h2>
+        <p>我的世界显示字幕指令彩色最常用的手段是颜色代码。传统代码以 § 开头，JSON 文本组件则使用英文颜色名。下表把两者并列，方便在指令与文本组件之间来回切换。</p>
+      </div>
+      <div class="color-table-wrap">
+        <table class="color-table">
+          <caption>常用颜色代码与 JSON 名称对照（Java 1.13+ 与基岩版通用思路）</caption>
+          <thead>
+            <tr><th scope="col">效果</th><th scope="col">§ 代码</th><th scope="col">JSON 名称</th><th scope="col">推荐场景</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="swatch" style="background:#000000"></span>黑色</td><td><code>§0</code></td><td><code>black</code></td><td>深色背景下的描边副标题</td></tr>
+            <tr><td><span class="swatch" style="background:#0000aa"></span>深蓝</td><td><code>§1</code></td><td><code>dark_blue</code></td><td>科技风公告板信息</td></tr>
+            <tr><td><span class="swatch" style="background:#00aa00"></span>深绿</td><td><code>§2</code></td><td><code>dark_green</code></td><td>生存服提示与合成说明</td></tr>
+            <tr><td><span class="swatch" style="background:#00aaaa"></span>青色</td><td><code>§3</code></td><td><code>dark_aqua</code></td><td>时间与坐标数据</td></tr>
+            <tr><td><span class="swatch" style="background:#aa0000"></span>深红</td><td><code>§4</code></td><td><code>dark_red</code></td><td>警告与倒计时</td></tr>
+            <tr><td><span class="swatch" style="background:#aa00aa"></span>紫色</td><td><code>§5</code></td><td><code>dark_purple</code></td><td>稀有物品掉落播报</td></tr>
+            <tr><td><span class="swatch" style="background:#ffaa00"></span>金色</td><td><code>§6</code></td><td><code>gold</code></td><td>活动奖励与排行榜</td></tr>
+            <tr><td><span class="swatch" style="background:#aaaaaa"></span>灰色</td><td><code>§7</code></td><td><code>gray</code></td><td>辅助说明文字</td></tr>
+            <tr><td><span class="swatch" style="background:#555555"></span>深灰</td><td><code>§8</code></td><td><code>dark_gray</code></td><td>版权与页脚信息</td></tr>
+            <tr><td><span class="swatch" style="background:#5555ff"></span>蓝色</td><td><code>§9</code></td><td><code>blue</code></td><td>链接与可点击提示</td></tr>
+            <tr><td><span class="swatch" style="background:#55ff55"></span>绿色</td><td><code>§a</code></td><td><code>green</code></td><td>成功反馈与完成提示</td></tr>
+            <tr><td><span class="swatch" style="background:#55ffff"></span>天蓝</td><td><code>§b</code></td><td><code>aqua</code></td><td>水元素与传送点标记</td></tr>
+            <tr><td><span class="swatch" style="background:#ff5555"></span>红色</td><td><code>§c</code></td><td><code>red</code></td><td>危险与失败提示</td></tr>
+            <tr><td><span class="swatch" style="background:#ff55ff"></span>粉红</td><td><code>§d</code></td><td><code>light_purple</code></td><td>休闲服欢迎语</td></tr>
+            <tr><td><span class="swatch" style="background:#ffff55"></span>黄色</td><td><code>§e</code></td><td><code>yellow</code></td><td>提示与关键词强调</td></tr>
+            <tr><td><span class="swatch" style="background:#ffffff"></span>白色</td><td><code>§f</code></td><td><code>white</code></td><td>主标题基础色</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:18px;color:var(--ink-soft);font-size:.94rem;">除颜色外，<code>§l</code> 加粗、<code>§o</code> 斜体、<code>§n</code> 下划线、<code>§m</code> 删除线、<code>§k</code> 乱码字符、<code>§r</code> 重置格式同样适用于彩色字幕。需要注意的是，<code>§</code> 在部分输入法中难以直接键入，可以在命令方块里用 <code>\u00a7</code> 转义，或借助文本组件完全绕开符号限制。</p>
+    </div>
+  </section>
+
+  <!-- Methods -->
+  <section id="methods">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>三种主流彩色字幕写法对比</h2>
+        <p>不同版本、不同用途对应不同写法。下面按「屏幕大字」「聊天公告」「多行组合」三类需求逐一说明，示例均以常见版本为准，实际使用时请留意版本差异。</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>一、title 实现屏幕彩色大标题</h3>
+          <p>Java 版使用 JSON 文本组件指定颜色，一次调用可同时输出标题与副标题。</p>
+          <pre><code>/title @a title {"text":"欢迎来到生存服","color":"gold","bold":true}
+/title @a subtitle {"text":"请遵守服务器规则","color":"aqua"}</code></pre>
+          <p>两行分开执行可获得更清晰的时间控制：先发 title 再发 subtitle，副标题会在大标题下方同步显示。</p>
+        </div>
+        <div class="card">
+          <h3>二、tellraw 输出聊天栏彩色公告</h3>
+          <p>tellraw 支持数组，把不同颜色的片段拼成一句话，适合活动播报与规则提示。</p>
+          <pre><code>/tellraw @a [{"text":"[公告] ","color":"red","bold":true},{"text":"今晚八点开启双倍经验活动","color":"yellow"}]</code></pre>
+          <p>数组中的每个对象独立控制样式，最后一个片段结束后样式自动结束，不必额外写重置。</p>
+        </div>
+        <div class="card">
+          <h3>三、titleraw 与 actionbar 组合</h3>
+          <p>基岩版使用 titleraw，配合 actionbar 可以在准星下方持续滚动提示。</p>
+          <pre><code>/titleraw @a title {"rawtext":[{"text":"§6§l限时挑战§r"},{"text":" 第 3 关","color":"white"}]}
+/title @a actionbar §b剩余时间：60 秒</code></pre>
+          <p>actionbar 适合高频刷新，比如倒计时与状态条；title 则用于强提示，不宜过频。</p>
+        </div>
+        <div class="card">
+          <h3>四、命令方块自动化播放</h3>
+          <p>把多条字幕指令放进循环命令方块与连锁方块，可以做出关卡提示播放序列。</p>
+          <pre><code>循环方块：/execute if entity @a[distance=..5] run title @a actionbar §e准备开始
+连锁方块：/title @a title {"text":"3","color":"red"}
+连锁方块：/title @a subtitle {"text":"倒计时进行中","color":"gray"}</code></pre>
+          <p>用红石中继器控制间隔，或在循环方块上加条件，可以避免字幕每秒重复刷新造成的闪烁。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Library with filter -->
+  <section id="library">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>彩色字幕实战案例库</h2>
+        <p>下面整理了不同场景下的我的世界显示字幕指令彩色用法，可按标签筛选或直接搜索关键词，所有示例都围绕字幕指令展开，便于复制到自己的存档中测试。</p>
+      </div>
+      <div class="toolbar" role="search">
+        <input type="search" id="caseSearch" placeholder="搜索案例，例如 倒计时、欢迎、公告…" aria-label="搜索字幕案例">
+        <button class="chip active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="announce" type="button">公告播报</button>
+        <button class="chip" data-filter="event" type="button">活动提示</button>
+        <button class="chip" data-filter="map" type="button">地图玩法</button>
+        <button class="chip" data-filter="server" type="button">服务器管理</button>
+      </div>
+      <div class="grid-3" id="caseGrid">
+        <article class="card case-item" data-cat="announce" data-keywords="欢迎 登录 新玩家 绿色 标题">
+          <span class="tag green">公告播报</span>
+          <h3>新玩家登录欢迎语</h3>
+          <p>玩家进服时屏幕中央显示绿色欢迎标题，下方用灰色副标题给出操作指引，避免首屏信息过载。适合生存服与休闲服的新手引导。</p>
+        </article>
+        <article class="card case-item" data-cat="event" data-keywords="倒计时 活动 红色 金色 时间">
+          <span class="tag">活动提示</span>
+          <h3>活动倒计时大字</h3>
+          <p>用红色加粗数字作为大标题，金色文字作为副标题说明活动名称，每十秒刷新一次 actionbar 显示剩余秒数，兼顾醒目与不干扰操作。</p>
+        </article>
+        <article class="card case-item" data-cat="map" data-keywords="剧情 对白 场景 字幕 地图">
+          <span class="tag">地图玩法</span>
+          <h3>剧情对白式字幕</h3>
+          <p>把角色台词拆成多个文本组件，按顺序用连锁命令方块播放，不同角色使用不同颜色区分，配合音效方块营造叙事节奏。</p>
+        </article>
+        <article class="card case-item" data-cat="server" data-keywords="规则 提醒 管理员 公告 黄色">
+          <span class="tag">服务器管理</span>
+          <h3>定时规则提醒</h3>
+          <p>循环命令方块每十分钟执行一次 tellraw，用黄色强调关键规则条目，聊天栏彩色播报不会打断玩家操作，是长期在线的服务器常用做法。</p>
+        </article>
+        <article class="card case-item" data-cat="map" data-keywords="关卡 通关 胜利 彩色 渐变">
+          <span class="tag">地图玩法</span>
+          <h3>关卡通关彩色渐变标题</h3>
+          <p>把「通关」两字拆成多个字符片段，每个片段指定不同颜色，形成从绿到金的渐变效果，再配一条浅蓝副标题说明用时与评分。</p>
+        </article>
+        <article class="card case-item" data-cat="server" data-keywords="公告 排行 榜单 金色 数据">
+          <span class="tag">服务器管理</span>
+          <h3>排行榜播报</h3>
+          <p>用 tellraw 输出前三名玩家名称，名次用金色与青色区分，分数使用白色，整条消息在聊天栏形成清晰的表格式视觉层次。</p>
+        </article>
+      </div>
+      <div class="filter-empty" id="filterEmpty">没有匹配的案例，试试更换关键词或切换标签。</div>
+
+      <div class="interact-bar">
+        <button class="act-btn" id="likeBtn" type="button" aria-pressed="false">👍 有用 <span id="likeCount">128</span></button>
+        <button class="act-btn" id="favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+        <button class="act-btn" id="shareBtn" type="button">分享提示</button>
+        <button class="act-btn" id="copyBtn" type="button">复制链接</button>
+        <button class="act-btn" id="submitBtn" type="button">投稿案例</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips / stats -->
+  <section id="tips">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>让彩色字幕更耐看的六个细节</h2>
+        <p>指令能跑起来只是第一步，字幕最终是给人看的。以下经验来自大量地图与服务器的实际调试，能显著提升我的世界显示字幕指令彩色的观感。</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <ul class="check-list">
+            <li>主标题与副标题颜色形成明度差，避免全部高饱和造成刺眼。</li>
+            <li>单条字幕控制在 15 个汉字以内，屏幕宽度有限，过长会溢出。</li>
+            <li>高频刷新的 actionbar 不要叠加加粗与乱码效果，容易视觉疲劳。</li>
+            <li>重要提示用金色或红色，一般信息用青蓝，保持全服配色语义统一。</li>
+            <li>切换字幕前先发一条空 title 清除旧内容，防止文字重叠残留。</li>
+            <li>测试时分别用默认字体与资源包字体各看一次，确认兼容。</li>
+          </ul>
+        </div>
+        <div>
+          <div class="stats">
+            <div class="stat"><strong>16</strong><span>基础颜色代码</span></div>
+            <div class="stat"><strong>4</strong><span>显示位置</span></div>
+            <div class="stat"><strong>3</strong><span>常用指令</span></div>
+            <div class="stat"><strong>60s</strong><span>推荐刷新间隔</span></div>
+          </div>
+          <p style="margin-top:18px;color:var(--ink-soft);font-size:.94rem;">把颜色、位置、节奏三者协调好，彩色字幕才能真正服务于玩法，而不是喧宾夺主。建议先在单人存档里做好一套模板，再整体迁移到服务器函数目录。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>关于彩色字幕指令的常见疑问</h2>
+        <p>下面这些问题是玩家在配置我的世界显示字幕指令彩色时最常遇到的，答案尽量给出可验证的操作路径。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">为什么输入彩色指令后文字显示为乱码？</button>
+        <div class="faq-a"><p>多半是颜色符号没有正确写入。部分系统会把 § 当成特殊字符吞掉，建议改用 JSON 文本组件的 color 字段，或在命令方块中使用转义写法，确认符号真正进入指令串后再执行。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">title 和 tellraw 可以互相替代吗？</button>
+        <div class="faq-a"><p>不能完全替代。title 把文字固定在屏幕中央，适合强提示；tellraw 输出在聊天栏，适合记录与回看。活动中通常两者配合：title 用于开场，tellraw 用于详细规则。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">基岩版怎么实现渐变彩色字幕？</button>
+        <div class="faq-a"><p>把一句话拆成多个字符片段，每个片段单独设置颜色，用 titleraw 的 rawtext 数组拼接。字符数量越多，渐变过渡越细腻，但指令长度也会增加，建议控制在十个片段以内。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">字幕刷新太快导致闪烁怎么办？</button>
+        <div class="faq-a"><p>降低循环命令方块的执行频率，或在指令前加条件判断，仅在状态变化时触发。actionbar 每 tick 刷新容易闪烁，通常一秒一次足够玩家阅读。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">多人服务器如何只给某位玩家显示字幕？</button>
+        <div class="faq-a"><p>把目标选择器从 @a 改为具体玩家或带标签的选择器，例如 @a[tag=challenge]。配合计分板记录状态，就能实现个人化的彩色提示。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>关于本站</h3>
+        <p>本站专注整理我的世界显示字幕指令彩色相关内容，从颜色代码、文本组件到命令方块自动化，持续更新可直接使用的字幕示例，帮助地图作者与服务器管理者少走弯路。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul class="footer-links">
+          <li><a href="#intro">指令入门</a></li>
+          <li><a href="#palette">颜色代码</a></li>
+          <li><a href="#methods">写法对比</a></li>
+          <li><a href="#library">实战案例</a></li>
+          <li><a href="#faq">常见疑问</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>专题关键词</h3>
+        <p style="font-size:.88rem;color:#9fb0cd;margin:0;">我的世界显示字幕指令彩色 · 彩色字幕指令 · title 指令 · tellraw 指令 · 命令方块教程 · 基岩版 titleraw</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 字幕指令研究所 · 内容仅供学习参考</span>
+      <span>页面更新：2026 年 12 月</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="submitMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+    <button class="modal-close" id="submitClose" type="button" aria-label="关闭">×</button>
+    <h3 id="submitTitle">投稿你的彩色字幕案例</h3>
+    <p>描述你使用的字幕指令与显示效果，我们会整理后补充到案例库中。</p>
+    <textarea id="submitText" placeholder="例如：用 titleraw 做三段渐变标题，颜色从青色过渡到金色…"></textarea>
+    <div style="margin-top:14px;text-align:right;">
+      <button class="btn btn-primary" id="submitSend" type="button">提交</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  if(navToggle && mainNav){
+    navToggle.addEventListener('click', function(){
+      var open = mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.textContent = open ? '关闭 ✕' : '菜单 ☰';
+    });
+    mainNav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '菜单 ☰';
+      }
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 案例筛选与搜索 */
+  var chips = document.querySelectorAll('.chip[data-filter]');
+  var caseSearch = document.getElementById('caseSearch');
+  var items = document.querySelectorAll('.case-item');
+  var emptyBox = document.getElementById('filterEmpty');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (caseSearch && caseSearch.value || '').trim().toLowerCase();
+    var visible = 0;
+    items.forEach(function(item){
+      var catMatch = currentFilter === 'all' || item.getAttribute('data-cat') === currentFilter;
+      var text = (item.textContent + ' ' + (item.getAttribute('data-keywords') || '')).toLowerCase();
+      var qMatch = !q || text.indexOf(q) !== -1;
+      var show = catMatch && qMatch;
+      item.classList.toggle('is-hidden', !show);
+      if(show) visible++;
+    });
+    if(emptyBox) emptyBox.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  if(caseSearch){
+    caseSearch.addEventListener('input', applyFilter);
+  }
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  var baseLikes = 128;
+  if(likeBtn){
+    likeBtn.addEventListener('click', function(){
+      liked = !liked;
+      var n = baseLikes + (liked ? 1 : 0);
+      likeCount.textContent = n;
+      likeBtn.classList.toggle('active-like', liked);
+      likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '感谢你的认可，已记下这次点赞' : '已取消点赞');
+    });
+  }
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  if(favBtn){
+    favBtn.addEventListener('click', function(){
+      faved = !faved;
+      favBtn.classList.toggle('active', faved);
+      favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+      favBtn.textContent = faved ? '★ 已收藏' : '☆ 收藏';
+      showToast(faved ? '已加入收藏列表' : '已从收藏列表移除');
+    });
+  }
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      showToast('可复制本页链接分享给同好玩家');
+    });
+  }
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      var done = function(){ showToast('链接已复制到剪贴板'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){ fallbackCopy(url); });
+      }else{
+        fallbackCopy(url);
+      }
+    });
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+    catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 投稿弹窗 */
+  var submitBtn = document.getElementById('submitBtn');
+  var submitMask = document.getElementById('submitMask');
+  var submitClose = document.getElementById('submitClose');
+  var submitSend = document.getElementById('submitSend');
+  var submitText = document.getElementById('submitText');
+  function openSubmit(){ if(submitMask) submitMask.classList.add('show'); }
+  function closeSubmit(){ if(submitMask) submitMask.classList.remove('show'); }
+  if(submitBtn) submitBtn.addEventListener('click', openSubmit);
+  if(submitClose) submitClose.addEventListener('click', closeSubmit);
+  if(submitMask) submitMask.addEventListener('click', function(e){ if(e.target === submitMask) closeSubmit(); });
+  if(submitSend){
+    submitSend.addEventListener('click', function(){
+      var val = (submitText && submitText.value || '').trim();
+      if(!val){ showToast('请先填写案例内容'); return; }
+      closeSubmit();
+      if(submitText) submitText.value = '';
+      showToast('投稿已收到，感谢分享');
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeSubmit();
+  });
+
+  /* FAQ 折叠 */
+  var faqBtns = document.querySelectorAll('.faq-q');
+  faqBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var ans = item.querySelector('.faq-a');
+      var isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if(ans){
+        ans.style.maxHeight = isOpen ? ans.scrollHeight + 'px' : '0px';
+      }
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(!toTop) return;
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  if(toTop){
+    toTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+})();
+</script>
+</body>
+</html>
